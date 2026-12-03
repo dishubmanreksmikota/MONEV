@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monitoring & Evaluasi Dampak Lalu Lintas | Dishub Kota Sukabumi</title><style>
+:root{--navy:#102a43;--navy2:#173f5f;--blue:#1769aa;--cyan:#20a4c7;--teal:#0d9488;--ink:#243b53;--muted:#627d98;--line:#e3ebf2;--bg:#f3f7fb;--white:#fff;--shadow:0 12px 32px rgba(16,42,67,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+a{color:inherit;text-decoration:none}.shell{min-height:100vh;display:flex}.sidebar{width:255px;background:linear-gradient(180deg,var(--navy),#0b2238);color:#d9e8f5;padding:28px 18px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 9px 28px;border-bottom:1px solid rgba(255,255,255,.13)}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#27b4d5,#1769aa);display:grid;place-items:center;color:white;font-size:21px;font-weight:800}
+.brand strong{display:block;color:white;font-size:14px;letter-spacing:.3px}.brand small{display:block;color:#9fb8ce;font-size:11px;margin-top:4px}
+.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#7896af;margin:28px 10px 10px}
+.nav a{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:10px;color:#c4d7e7;font-size:13px;margin:4px 0;transition:.2s}
+.nav a:hover,.nav a.active{background:rgba(48,161,202,.18);color:#fff}.nav .ico{width:20px;text-align:center;font-size:16px}
+.sidebar-foot{margin-top:auto;padding:18px 10px 4px;border-top:1px solid rgba(255,255,255,.13);font-size:11px;line-height:1.6;color:#8eabc2}
+.main{min-width:0;flex:1}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}
+.crumb{font-size:12px;color:var(--muted)}.user-chip{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink)}.avatar{width:34px;height:34px;border-radius:50%;background:#e2f2f8;color:#1769aa;display:grid;place-items:center;font-weight:800}
+.content{max-width:1440px;margin:auto;padding:32px 34px 46px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue);font-weight:800}
+.page-title{font-size:27px;color:var(--navy);margin:8px 0 7px;letter-spacing:-.5px}.subtitle{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+.hero{background:linear-gradient(115deg,#102a43 0%,#174f76 65%,#167f9b 100%);border-radius:18px;padding:28px 30px;color:white;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:8%;top:-130px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025)}
+.hero .eyebrow{color:#83d9ed}.hero h1{font-size:25px;line-height:1.25;margin:10px 0 8px;max-width:700px}.hero p{font-size:13px;line-height:1.7;color:#d4e6f2;margin:0;max-width:720px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1}
+.btn{border:0;border-radius:9px;padding:11px 16px;font-weight:700;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:#10558c;transform:translateY(-1px)}
+.btn-light{background:#fff;color:var(--navy)}.btn-outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn-soft{background:#eaf4fa;color:#1769aa}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:22px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px 20px;box-shadow:0 5px 18px rgba(16,42,67,.035)}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;font-weight:700}
+.stat-icon{width:34px;height:34px;border-radius:10px;background:#e9f5fb;color:#1769aa;display:grid;place-items:center;font-size:17px}
+.stat-value{font-size:29px;font-weight:800;color:var(--navy);margin:12px 0 4px;letter-spacing:-1px}.stat-note{font-size:11px;color:#829ab0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 18px rgba(16,42,67,.035);padding:22px}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:17px}.panel-title{font-size:15px;font-weight:800;color:var(--navy);margin:0}.panel-desc{font-size:11px;color:var(--muted);margin:5px 0 0}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:700px}th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:#6b8499;background:#f6f9fc;padding:13px 14px;border-bottom:1px solid var(--line)}
+td{padding:14px;border-bottom:1px solid #edf2f6;font-size:12px;color:#334e68}tbody tr:hover{background:#f8fbfd}tbody tr:last-child td{border-bottom:0}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#e8f7f4;color:#087f70;padding:6px 9px;border-radius:30px;font-size:10px;font-weight:800}
+.file-link{color:var(--blue);font-weight:700}.muted{color:var(--muted)}.empty,.loading{text-align:center;padding:34px;color:var(--muted);font-size:12px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.field{display:flex;flex-direction:column;gap:6px;min-width:160px;flex:1}.field label{font-size:11px;font-weight:700;color:#526d82}
+input,select{width:100%;border:1px solid #d7e2eb;border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink);font:inherit;font-size:12px;outline:none}
+input:focus,select:focus{border-color:#43a4c7;box-shadow:0 0 0 3px rgba(32,164,199,.12)}
+.search-wrap{position:relative;flex:2;min-width:220px}.search-wrap input{padding-left:36px}.search-icon{position:absolute;left:13px;top:10px;color:#7892a7}
+.table-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:15px;font-size:11px;color:var(--muted)}
+.form-card{max-width:760px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form-grid .full{grid-column:1/-1}.help{font-size:10px;color:#829ab0;line-height:1.5}
+.alert{padding:12px 14px;border-radius:9px;font-size:12px;margin:14px 0}.alert.error{background:#fff0f0;color:#a12a2a}.alert.success{background:#e8f7f2;color:#087f70}.hidden{display:none!important}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 80% 15%,#d5edf5,transparent 28%),linear-gradient(135deg,#edf4f8,#f8fbfd)}
+.login-card{width:100%;max-width:430px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;box-shadow:var(--shadow)}
+.login-brand{text-align:center;margin-bottom:25px}.login-brand .brand-mark{margin:0 auto 12px;width:54px;height:54px;font-size:25px}.login-brand h1{font-size:20px;color:var(--navy);margin:0 0 7px}.login-brand p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+.login-card .field{margin:15px 0}.login-card .btn{width:100%;margin-top:8px}
+@media(max-width:900px){.sidebar{width:215px}.content{padding:25px 22px}.topbar{padding:0 22px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.shell{display:block}.sidebar{width:100%;padding:14px 16px}.brand{padding:0 4px 12px;border:0}.nav-label,.sidebar-foot{display:none}.nav{display:flex;gap:5px;overflow:auto;margin-top:12px}.nav a{white-space:nowrap;padding:9px 11px;margin:0;font-size:11px}.topbar{height:55px;padding:0 17px}.content{padding:20px 15px}.page-title{font-size:22px}.hero{padding:23px 20px}.hero h1{font-size:21px}.stats{gap:10px}.stat{padding:15px}.stat-value{font-size:25px}.panel{padding:16px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.user-chip span{display:none}}
+
+/* Navigasi yang dapat dibuka dan ditutup */
+.sidebar{width:255px;transition:width .25s ease,padding .25s ease;overflow:hidden}
+.main{min-width:0;flex:1;width:calc(100% - 255px);overflow-x:hidden}
+.topbar{gap:14px;min-width:0}
+.topbar-left{display:flex;align-items:center;gap:14px;min-width:0}
+.menu-toggle{width:38px;height:38px;flex:0 0 38px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);font-size:19px;cursor:pointer}
+.menu-toggle:hover{background:#edf6fb}
+.brand-mark{overflow:hidden;flex:0 0 42px;padding:0;background:#fff}
+.brand-mark img{width:100%;height:100%;object-fit:cover;display:block;border-radius:12px}
+.avatar{overflow:hidden;padding:0;background:#eaf4fa}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.shell.sidebar-collapsed .sidebar{width:78px;padding:25px 12px}
+.shell.sidebar-collapsed .brand{padding:4px 5px 24px;justify-content:center}
+.shell.sidebar-collapsed .brand strong,.shell.sidebar-collapsed .brand small,
+.shell.sidebar-collapsed .nav-label,.shell.sidebar-collapsed .sidebar-foot{display:none}
+.shell.sidebar-collapsed .nav a{font-size:0;justify-content:center;padding:13px 8px}
+.shell.sidebar-collapsed .nav .ico{font-size:17px;width:auto}
+.shell.sidebar-collapsed .main{width:calc(100% - 78px)}
+.content{width:100%;max-width:1440px;min-width:0}
+.panel,.hero{min-width:0}
+.toolbar{display:grid;grid-template-columns:minmax(220px,1fr) minmax(190px,230px);align-items:end}
+.toolbar .search-wrap{min-width:0;width:100%}
+.toolbar .field{min-width:0;width:100%}
+.table-wrap{width:100%;max-width:100%}
+@media(max-width:760px){
+ .shell{display:flex}
+ .sidebar{width:78px;padding:20px 12px}
+ .brand{padding:4px 5px 20px;justify-content:center}
+ .brand strong,.brand small,.nav-label,.sidebar-foot{display:none}
+ .nav a{font-size:0;justify-content:center;padding:12px 8px}
+ .nav .ico{font-size:17px;width:auto}
+ .main{width:calc(100% - 78px)}
+ .shell:not(.sidebar-collapsed) .sidebar{width:220px;padding:20px 14px}
+ .shell:not(.sidebar-collapsed) .brand{justify-content:flex-start}
+ .shell:not(.sidebar-collapsed) .brand strong,.shell:not(.sidebar-collapsed) .brand small,
+ .shell:not(.sidebar-collapsed) .nav-label,.shell:not(.sidebar-collapsed) .sidebar-foot{display:block}
+ .shell:not(.sidebar-collapsed) .nav a{font-size:12px;justify-content:flex-start}
+ .shell:not(.sidebar-collapsed) .nav .ico{width:20px}
+ .shell:not(.sidebar-collapsed) .main{width:calc(100% - 220px)}
+ .content{padding:20px 16px}
+ .topbar{padding:0 15px}
+ .toolbar{grid-template-columns:1fr}
+}
+</style></head><body>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-mark"><img src="https://drive.google.com/thumbnail?id=1pwsxCyyeWnjCaxMiyiIcbIMX4NzuNQwC&sz=w200" alt="Logo Dinas Perhubungan"></div><div><strong>MONEV LALU LINTAS</strong><small>DINAS PERHUBUNGAN KOTA SUKABUMI</small></div></div>
+ <div class="nav-label">Menu Utama</div><nav class="nav">
+ <a class="active" href="index.html"><span class="ico">▦</span> Dashboard</a>
+ <a class="" href="index2.html"><span class="ico">▤</span> Hasil Monitoring</a>
+ <a class="" href="index3.html"><span class="ico">＋</span> Input Kegiatan</a>
+ </nav>
+ <div class="sidebar-foot">Sistem Informasi Monitoring dan Evaluasi Dampak Lalu Lintas<br>© Dinas Perhubungan Kota Sukabumi</div>
+</aside>
+<main class="main"><header class="topbar"><div class="topbar-left"><button class="menu-toggle" type="button" aria-label="Buka atau tutup menu" aria-expanded="true" onclick="toggleSidebar()">☰</button><div class="crumb">Dinas Perhubungan <span class="muted">/</span> Manajemen dan Rekayasa Lalu Lintas</div></div><div class="user-chip"><div class="avatar"><img src="https://drive.google.com/thumbnail?id=1pwsxCyyeWnjCaxMiyiIcbIMX4NzuNQwC&sz=w200" alt="Logo Dinas Perhubungan"></div><span>Dishub Kota Sukabumi</span></div></header>
+
+<section class="content">
+ <div class="hero"><div class="eyebrow">Sistem Informasi • Manajemen dan Rekayasa Lalu Lintas</div>
+ <h1>Monitoring dan Evaluasi Dampak Lalu Lintas</h1>
+ <p>Portal informasi hasil pelaksanaan monitoring dan evaluasi dampak lalu lintas yang dikelola oleh Dinas Perhubungan Kota Sukabumi. Pantau dokumentasi kegiatan dan perkembangan pelaksanaan secara terintegrasi.</p>
+ <div class="hero-actions"><a class="btn btn-light" href="index2.html">▤ &nbsp; Lihat Hasil Monitoring</a><a class="btn btn-outline" href="index3.html">＋ &nbsp; Input Kegiatan</a></div></div>
+ <div class="stats">
+  <div class="stat"><div class="stat-top"><span>SELURUH KEGIATAN</span><span class="stat-icon">▦</span></div><div class="stat-value" id="totalCount">—</div><div class="stat-note">Total data kegiatan terdaftar</div></div>
+  <div class="stat"><div class="stat-top"><span>KEGIATAN TERLAKSANA</span><span class="stat-icon">✓</span></div><div class="stat-value" id="doneCount">—</div><div class="stat-note">Kegiatan yang telah didokumentasikan</div></div>
+  <div class="stat"><div class="stat-top"><span>LOKASI KEGIATAN</span><span class="stat-icon">⌖</span></div><div class="stat-value" id="locationCount">—</div><div class="stat-note">Jumlah lokasi berbeda</div></div>
+  <div class="stat"><div class="stat-top"><span>DOKUMEN BERITA ACARA</span><span class="stat-icon">▧</span></div><div class="stat-value" id="fileCount">—</div><div class="stat-note">Dokumen yang tersedia di Google Drive</div></div>
+ </div>
+ <div class="panel"><div class="panel-head"><div><h2 class="panel-title">Kegiatan Terbaru</h2><p class="panel-desc">Ringkasan data monitoring dan evaluasi yang terakhir tercatat.</p></div><a class="btn btn-soft" href="index2.html">Lihat Semua →</a></div>
+ <div class="table-wrap"><table><thead><tr><th>No.</th><th>Nama Kegiatan</th><th>Lokasi</th><th>Tanggal Pelaksanaan</th><th>Dokumen</th></tr></thead><tbody id="recentBody"><tr><td colspan="5" class="loading">Memuat data dari basis data...</td></tr></tbody></table></div></div>
+</section>
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbxzQyHkeKPhmsWYainp29qLiFhN5yb5494fIoPxgMZ6Igj1aBJcEDLBi47yhRPCOgmdHg/exec";
+let allData=[];
+function parseDate(v){if(!v)return null;let d=new Date(v);if(!isNaN(d))return d;let p=String(v).split(/[\/\-]/);if(p.length===3){if(p[0].length===4)return new Date(+p[0],+p[1]-1,+p[2]);return new Date(+p[2],+p[1]-1,+p[0]);}return null;}
+function fmtDate(v){let d=parseDate(v);return d?d.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'}):(v||'-');}
+function esc(v){return String(v??'-').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function loadDashboard(){try{const r=await fetch(API_URL);if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();allData=Array.isArray(data)?data:[];document.getElementById('totalCount').textContent=allData.length;document.getElementById('doneCount').textContent=allData.length;document.getElementById('locationCount').textContent=new Set(allData.map(x=>(x.lokasi||'').trim().toLowerCase()).filter(Boolean)).size;document.getElementById('fileCount').textContent=allData.filter(x=>x.fileUrl).length;
+const sorted=[...allData].sort((a,b)=>(parseDate(b.waktu)?.getTime()||0)-(parseDate(a.waktu)?.getTime()||0)).slice(0,5);
+document.getElementById('recentBody').innerHTML=sorted.length?sorted.map((x,i)=>`<tr><td>${i+1}</td><td><strong>${esc(x.namaKegiatan)}</strong></td><td>${esc(x.lokasi)}</td><td>${fmtDate(x.waktu)}</td><td>${x.fileUrl?`<a class="file-link" href="${esc(x.fileUrl)}" target="_blank" rel="noopener">Lihat dokumen ↗</a>`:'<span class="muted">Belum tersedia</span>'}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">Belum ada data kegiatan yang tercatat.</td></tr>';
+}catch(e){document.getElementById('recentBody').innerHTML='<tr><td colspan="5" class="empty">Data belum dapat dimuat. Periksa koneksi atau konfigurasi API.</td></tr>';['totalCount','doneCount','locationCount','fileCount'].forEach(id=>document.getElementById(id).textContent='—');}}
+loadDashboard();
+</script>
+
+</main></div>
+<script>
+function toggleSidebar(){
+ const shell=document.querySelector('.shell');
+ if(!shell)return;
+ shell.classList.toggle('sidebar-collapsed');
+ const btn=document.querySelector('.menu-toggle');
+ if(btn)btn.setAttribute('aria-expanded',String(!shell.classList.contains('sidebar-collapsed')));
+ try{localStorage.setItem('monevSidebarCollapsed',shell.classList.contains('sidebar-collapsed')?'1':'0')}catch(e){}
+}
+(function(){
+ const shell=document.querySelector('.shell'); if(!shell)return;
+ try{if(localStorage.getItem('monevSidebarCollapsed')==='1'){shell.classList.add('sidebar-collapsed');const b=document.querySelector('.menu-toggle');if(b)b.setAttribute('aria-expanded','false')}}catch(e){}
+})();
+</script>
+</body></html>
