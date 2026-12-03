@@ -91,6 +91,87 @@ input:focus,select:focus{border-color:#43a4c7;box-shadow:0 0 0 3px rgba(32,164,1
  .topbar{padding:0 15px}
  .toolbar{grid-template-columns:1fr}
 }
+
+/* === Perbaikan navigasi mobile: sidebar berupa drawer, bukan kolom permanen === */
+@media (max-width: 760px) {
+  .shell { display:flex !important; width:100%; min-height:100vh; }
+  .sidebar,
+  .shell.sidebar-collapsed .sidebar,
+  .shell:not(.sidebar-collapsed) .sidebar {
+    position:fixed !important;
+    inset:0 auto 0 0;
+    z-index:1001;
+    width:min(82vw, 300px) !important;
+    height:100dvh;
+    min-height:100vh;
+    padding:22px 16px !important;
+    overflow-y:auto;
+    overflow-x:hidden;
+    transform:translateX(-105%);
+    visibility:hidden;
+    box-shadow:0 18px 45px rgba(5,20,35,.28);
+    transition:transform .25s ease, visibility .25s ease;
+  }
+  .shell.sidebar-mobile-open .sidebar {
+    transform:translateX(0);
+    visibility:visible;
+  }
+  .shell .brand { justify-content:flex-start !important; padding:4px 8px 20px !important; }
+  .shell .brand strong,
+  .shell .brand small,
+  .shell .nav-label,
+  .shell .sidebar-foot { display:block !important; }
+  .shell .nav-label { margin:24px 10px 10px; }
+  .shell .nav { display:flex; flex-direction:column; gap:4px; overflow:visible; margin-top:12px; }
+  .shell .nav a,
+  .shell.sidebar-collapsed .nav a,
+  .shell:not(.sidebar-collapsed) .nav a {
+    display:flex;
+    width:100%;
+    justify-content:flex-start;
+    white-space:normal;
+    font-size:13px !important;
+    padding:13px 12px !important;
+    margin:2px 0;
+  }
+  .shell .nav .ico,
+  .shell.sidebar-collapsed .nav .ico { width:22px !important; font-size:17px; }
+  .shell .sidebar-foot { margin-top:auto; }
+  .shell .main,
+  .shell.sidebar-collapsed .main,
+  .shell:not(.sidebar-collapsed) .main {
+    width:100% !important;
+    min-width:0;
+    flex:1 1 100%;
+  }
+  .shell.sidebar-mobile-open::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    background:rgba(7,22,38,.48);
+    backdrop-filter:blur(2px);
+  }
+  .topbar { position:sticky; top:0; z-index:20; height:60px; padding:0 13px !important; }
+  .topbar-left { gap:10px; }
+  .menu-toggle {
+    display:inline-grid;
+    place-items:center;
+    width:42px;
+    height:42px;
+    flex:0 0 42px;
+    font-size:21px;
+    border-radius:12px;
+    touch-action:manipulation;
+  }
+  .crumb { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:11px; }
+  .content { width:100%; padding:20px 14px 34px !important; }
+  body.sidebar-lock { overflow:hidden; }
+}
+@media (min-width:761px) {
+  .shell.sidebar-mobile-open::before { display:none; }
+}
+
 </style></head><body>
 <div class="shell">
 <aside class="sidebar">
@@ -139,14 +220,60 @@ document.getElementById('searchInput').addEventListener('input',render);document
 function toggleSidebar(){
  const shell=document.querySelector('.shell');
  if(!shell)return;
- shell.classList.toggle('sidebar-collapsed');
+ const mobile=window.matchMedia('(max-width: 760px)').matches;
  const btn=document.querySelector('.menu-toggle');
- if(btn)btn.setAttribute('aria-expanded',String(!shell.classList.contains('sidebar-collapsed')));
- try{localStorage.setItem('monevSidebarCollapsed',shell.classList.contains('sidebar-collapsed')?'1':'0')}catch(e){}
+ if(mobile){
+   shell.classList.toggle('sidebar-mobile-open');
+   document.body.classList.toggle('sidebar-lock',shell.classList.contains('sidebar-mobile-open'));
+   if(btn)btn.setAttribute('aria-expanded',String(shell.classList.contains('sidebar-mobile-open')));
+ }else{
+   shell.classList.toggle('sidebar-collapsed');
+   if(btn)btn.setAttribute('aria-expanded',String(!shell.classList.contains('sidebar-collapsed')));
+   try{localStorage.setItem('monevSidebarCollapsed',shell.classList.contains('sidebar-collapsed')?'1':'0')}catch(e){}
+ }
 }
 (function(){
- const shell=document.querySelector('.shell'); if(!shell)return;
- try{if(localStorage.getItem('monevSidebarCollapsed')==='1'){shell.classList.add('sidebar-collapsed');const b=document.querySelector('.menu-toggle');if(b)b.setAttribute('aria-expanded','false')}}catch(e){}
+ const shell=document.querySelector('.shell');
+ if(!shell)return;
+ const btn=document.querySelector('.menu-toggle');
+ const mobile=window.matchMedia('(max-width: 760px)');
+ function applyViewport(){
+   if(mobile.matches){
+     shell.classList.remove('sidebar-collapsed');
+     shell.classList.remove('sidebar-mobile-open');
+     document.body.classList.remove('sidebar-lock');
+     if(btn)btn.setAttribute('aria-expanded','false');
+   }else{
+     shell.classList.remove('sidebar-mobile-open');
+     document.body.classList.remove('sidebar-lock');
+     try{
+       const collapsed=localStorage.getItem('monevSidebarCollapsed')==='1';
+       shell.classList.toggle('sidebar-collapsed',collapsed);
+       if(btn)btn.setAttribute('aria-expanded',String(!collapsed));
+     }catch(e){}
+   }
+ }
+ applyViewport();
+ if(mobile.addEventListener)mobile.addEventListener('change',applyViewport);
+ else mobile.addListener(applyViewport);
+ document.addEventListener('click',function(e){
+   if(!mobile.matches || !shell.classList.contains('sidebar-mobile-open'))return;
+   if(e.target.closest('.nav a')){
+     shell.classList.remove('sidebar-mobile-open');
+     document.body.classList.remove('sidebar-lock');
+     if(btn)btn.setAttribute('aria-expanded','false');
+   }else if(e.target.matches('.shell.sidebar-mobile-open::before')){
+     shell.classList.remove('sidebar-mobile-open');
+     document.body.classList.remove('sidebar-lock');
+   }
+ });
+ document.addEventListener('keydown',function(e){
+   if(e.key==='Escape' && shell.classList.contains('sidebar-mobile-open')){
+     shell.classList.remove('sidebar-mobile-open');
+     document.body.classList.remove('sidebar-lock');
+     if(btn)btn.setAttribute('aria-expanded','false');
+   }
+ });
 })();
 </script>
 </body></html>
